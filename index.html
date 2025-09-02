@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abdul Mannan - Website Designer & Developer</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 120px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" fill="rgba(255,255,255,0.1)"><polygon points="0,100 1000,0 1000,100"/></svg>');
+            background-size: cover;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .btn-custom {
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary-custom {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            border: none;
+            color: white;
+        }
+        
+        .btn-primary-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 107, 107, 0.3);
+        }
+        
+        .section-padding {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+        
+        .skill-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: none;
+            height: 100%;
+        }
+        
+        .skill-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .skill-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+                 .project-card {
+             background: white;
+             border-radius: 20px;
+             overflow: hidden;
+             box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+             transition: all 0.4s ease;
+             height: 100%;
+             border: 1px solid rgba(0,0,0,0.05);
+         }
+         
+         .project-card:hover {
+             transform: translateY(-15px) scale(1.02);
+             box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+         }
+         
+                   .project-image {
+              height: 220px;
+              background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              color: white;
+              font-size: 4rem;
+              position: relative;
+              overflow: hidden;
+              transition: all 0.4s ease;
+          }
+          
+          .project-image::before {
+              content: '';
+              position: absolute;
+              top: 0;
+              left: 0;
+              right: 0;
+              bottom: 0;
+              background: linear-gradient(45deg, rgba(255,255,255,0.1) 0%, transparent 50%, rgba(255,255,255,0.1) 100%);
+              transform: translateX(-100%);
+              transition: transform 0.6s ease;
+          }
+          
+          .project-card:hover .project-image::before {
+              transform: translateX(100%);
+          }
+          
+          .project-card:hover .project-image {
+              transform: scale(1.1) translateY(-10px);
+              box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+              z-index: 10;
+          }
+          
+          .project-overlay {
+              position: absolute;
+              top: 0;
+              left: 0;
+              right: 0;
+              bottom: 0;
+              background: rgba(0,0,0,0.7);
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              opacity: 0;
+              transition: opacity 0.3s ease;
+              z-index: 5;
+          }
+          
+          .project-card:hover .project-overlay {
+              opacity: 1;
+          }
+         
+         .project-links {
+             display: flex;
+             gap: 10px;
+         }
+         
+         .project-links a {
+             background: white;
+             color: #667eea;
+             padding: 10px 15px;
+             border-radius: 25px;
+             text-decoration: none;
+             font-weight: 500;
+             transition: all 0.3s ease;
+         }
+         
+         .project-links a:hover {
+             background: #667eea;
+             color: white;
+             transform: translateY(-2px);
+         }
+        
+        .contact-info {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .contact-icon {
+            font-size: 2.5rem;
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+        
+        .bg-light-custom {
+            background-color: #f8f9fa;
+        }
+        
+        .navbar {
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+        
+        .progress-bar-custom {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+        }
+        
+        .experience-badge {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">
+                <i class="fas fa-code me-2"></i>Abdul Mannan
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#skills">Skills</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#projects">Projects</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 hero-content">
+                    <h1 class="hero-title">Hi, I'm Abdul Mannan</h1>
+                    <p class="hero-subtitle">Website Designer & Developer</p>
+                    <p class="mb-4">Passionate about creating beautiful, functional, and user-friendly websites that make a difference.</p>
+                    <span class="experience-badge me-3">
+                        <i class="fas fa-clock me-1"></i>2+ Year Experience
+                    </span>
+                    <div class="mt-4">
+                        <a href="#contact" class="btn btn-primary-custom btn-custom me-3">
+                            <i class="fas fa-paper-plane me-2"></i>Get In Touch
+                        </a>
+                        <a href="#projects" class="btn btn-outline-light btn-custom">
+                            <i class="fas fa-eye me-2"></i>View Work
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <div class="hero-image">
+                        <i class="fas fa-laptop-code" style="font-size: 15rem; opacity: 0.3;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section-padding bg-light-custom">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="about-content">
+                        <h3 class="mb-4">Dedicated Web Developer with a Passion for Innovation</h3>
+                        <p class="mb-4">I am a skilled Website Designer and Developer with over one year of experience in creating modern, responsive, and user-friendly web applications. My expertise spans both frontend and backend development, allowing me to deliver complete web solutions.</p>
+                        <p class="mb-4">I specialize in creating custom websites using modern technologies like React.js, Next.js, and Express.js, while also being proficient in content management systems like WordPress. My goal is to build websites that not only look great but also provide exceptional user experiences.</p>
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="d-flex align-items-center mb-3">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    <span>Responsive Design</span>
+                                </div>
+                                <div class="d-flex align-items-center mb-3">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    <span>Modern Technologies</span>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="d-flex align-items-center mb-3">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    <span>SEO Optimized</span>
+                                </div>
+                                <div class="d-flex align-items-center mb-3">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    <span>Fast Performance</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="about-stats">
+                        <div class="row g-4">
+                            <div class="col-6">
+                                <div class="text-center p-4 bg-white rounded-3 shadow-sm">
+                                    <h3 class="text-primary mb-2">2+</h3>
+                                    <p class="mb-0">Years Experience</p>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="text-center p-4 bg-white rounded-3 shadow-sm">
+                                    <h3 class="text-primary mb-2">30+</h3>
+                                    <p class="mb-0">Projects Completed</p>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="text-center p-4 bg-white rounded-3 shadow-sm">
+                                    <h3 class="text-primary mb-2">100%</h3>
+                                    <p class="mb-0">Client Satisfaction</p>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="text-center p-4 bg-white rounded-3 shadow-sm">
+                                    <h3 class="text-primary mb-2">24/7</h3>
+                                    <p class="mb-0">Support Available</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section-padding">
+        <div class="container">
+            <h2 class="section-title">My Skills</h2>
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <div class="skill-card">
+                        <i class="fab fa-html5 skill-icon"></i>
+                        <h4>HTML5</h4>
+                        <p>Semantic markup and modern web standards</p>
+                        <div class="progress mt-3">
+                            <div class="progress-bar progress-bar-custom" style="width: 95%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="skill-card">
+                        <i class="fab fa-css3-alt skill-icon"></i>
+                        <h4>CSS3</h4>
+                        <p>Responsive design and modern styling</p>
+                        <div class="progress mt-3">
+                            <div class="progress-bar progress-bar-custom" style="width: 90%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="skill-card">
+                        <i class="fab fa-js-square skill-icon"></i>
+                        <h4>JavaScript</h4>
+                        <p>ES6+ features and modern frameworks</p>
+                        <div class="progress mt-3">
+                            <div class="progress-bar progress-bar-custom" style="width: 85%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="skill-card">
+                        <i class="fab fa-wordpress skill-icon"></i>
+                        <h4>WordPress</h4>
+                        <p>Custom themes and plugin development</p>
+                        <div class="progress mt-3">
+                            <div class="progress-bar progress-bar-custom" style="width: 80%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="skill-card">
+                        <i class="fab fa-bootstrap skill-icon"></i>
+                        <h4>Bootstrap</h4>
+                        <p>Responsive framework and components</p>
+                        <div class="progress mt-3">
+                            <div class="progress-bar progress-bar-custom" style="width: 90%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="skill-card">
+                        <i class="fab fa-react skill-icon"></i>
+                        <h4>React.js</h4>
+                        <p>Component-based UI development</p>
+                        <div class="progress mt-3">
+                            <div class="progress-bar progress-bar-custom" style="width: 85%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="skill-card">
+                        <i class="fab fa-node-js skill-icon"></i>
+                        <h4>Next.js</h4>
+                        <p>Full-stack React framework</p>
+                        <div class="progress mt-3">
+                            <div class="progress-bar progress-bar-custom" style="width: 80%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="skill-card">
+                        <i class="fas fa-server skill-icon"></i>
+                        <h4>Express.js</h4>
+                        <p>Backend API development</p>
+                        <div class="progress mt-3">
+                            <div class="progress-bar progress-bar-custom" style="width: 75%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+                   <!-- Projects Section -->
+      <section id="projects" class="section-padding bg-light-custom">
+          <div class="container">
+              <h2 class="section-title">My Projects</h2>
+              <div class="row g-4">
+                  <div class="col-lg-4 col-md-6">
+                      <div class="project-card">
+                          <div class="project-image">
+                              <i class="fas fa-utensils"></i>
+                              <div class="project-overlay">
+                                  <div class="project-links">
+                                      <a href="#"><img src="img/tzz.png" class="me-2" alt="External Link" style="width: 100%; height: auto;"></a>
+                                      
+                                  </div>
+                              </div>
+                          </div>
+                          <div class="card-body p-4">
+                              <div class="d-flex justify-content-between align-items-start mb-3">
+                                  <h5 class="card-title mb-0">Restaurant Online Ordering</h5>
+                                  <span class="badge bg-success">Featured</span>
+                              </div>
+                              <p class="card-text text-muted">A complete restaurant online ordering system with menu management, order tracking, payment integration, and customer management features.</p>
+                              <div class="d-flex flex-wrap gap-1 mb-3">
+                                  <span class="badge bg-primary">WordPress</span>
+                                  <span class="badge bg-secondary">WooCommerce</span>
+                                  <span class="badge bg-info">Payment Gateway</span>
+                                  <span class="badge bg-warning">Order Management</span>
+                              </div>
+                              <div class="d-flex justify-content-between align-items-center">
+                                  <small class="text-muted"><i class="fas fa-calendar me-1"></i>2024</small>
+                                  <a href="#" class="btn btn-outline-primary btn-sm">View Details</a>
+                              </div>
+                          </div>
+                      </div>
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                      <div class="project-card">
+                          <div class="project-image">
+                              <i class="fas fa-palette"></i>
+                              <div class="project-overlay">
+                                  <div class="project-links">
+                                    <a href="#"><img src="img/bll.png" class="me-2" alt="External Link" style="width: 100%; height: auto;"></a>
+                                  </div>
+                              </div>
+                          </div>
+                          <div class="card-body p-4">
+                              <div class="d-flex justify-content-between align-items-start mb-3">
+                                  <h5 class="card-title mb-0">Interior Designer </h5>
+                                  <span class="badge bg-info">Latest</span>
+                              </div>
+                              <p class="card-text text-muted">A stunning  website for an interior designer featuring project galleries, client testimonials, service showcase, and contact forms.</p>
+                              <div class="d-flex flex-wrap gap-1 mb-3">
+                                  <span class="badge bg-primary">HTML5</span>
+                                  <span class="badge bg-secondary">CSS3</span>
+                                  <span class="badge bg-info">JavaScript</span>
+                                  <span class="badge bg-warning">Bootstrap</span>
+                              </div>
+                              <div class="d-flex justify-content-between align-items-center">
+                                  <small class="text-muted"><i class="fas fa-calendar me-1"></i>2024</small>
+                                  <a href="#" class="btn btn-outline-primary btn-sm">View Details</a>
+                              </div>
+                          </div>
+                      </div>
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                      <div class="project-card">
+                          <div class="project-image">
+                              <i class="fas fa-briefcase"></i>
+                              <div class="project-overlay">
+                                  <div class="project-links">
+                                    <a href="#"><img src="img/icss.png" class="me-2" alt="External Link" style="width: 100%; height: auto;"></a>
+                                  </div>
+                              </div>
+                          </div>
+                          <div class="card-body p-4">
+                              <div class="d-flex justify-content-between align-items-start mb-3">
+                                  <h5 class="card-title mb-0">Digital Agency Website</h5>
+                                  <span class="badge bg-warning">Popular</span>
+                              </div>
+                              <p class="card-text text-muted">A modern digital agency website with service showcase, team profiles, project portfolio, and lead generation forms for business growth.</p>
+                              <div class="d-flex flex-wrap gap-1 mb-3">
+                                  <span class="badge bg-primary">HTML5</span>
+                                  <span class="badge bg-secondary">CSS3</span>
+                                  <span class="badge bg-info">JavaScript</span>
+                                  <span class="badge bg-success">Bootstrap</span>
+                              </div>
+                              <div class="d-flex justify-content-between align-items-center">
+                                  <small class="text-muted"><i class="fas fa-calendar me-1"></i>2023</small>
+                                  <a href="#" class="btn btn-outline-primary btn-sm">View Details</a>
+                              </div>
+                          </div>
+                      </div>
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                      <div class="project-card">
+                          <div class="project-image">
+                              <i class="fas fa-tools"></i>
+                              <div class="project-overlay">
+                                  <div class="project-links">
+                                    <a href="#"><img src="img/tgg.png" class="me-2" alt="External Link" style="width: 100%; height: auto;"></a>
+                                  </div>
+                              </div>
+                          </div>
+                          <div class="card-body p-4">
+                              <div class="d-flex justify-content-between align-items-start mb-3">
+                                  <h5 class="card-title mb-0">Handyman Services</h5>
+                                  <span class="badge bg-secondary">WordPress</span>
+                              </div>
+                              <p class="card-text text-muted">A professional handyman services website with service booking, quote requests, customer reviews, and service area coverage.</p>
+                              <div class="d-flex flex-wrap gap-1 mb-3">
+                                  <span class="badge bg-primary">WordPress</span>
+                                  <span class="badge bg-secondary">PHP</span>
+                                  <span class="badge bg-info">MySQL</span>
+                                  <span class="badge bg-warning">Booking System</span>
+                              </div>
+                              <div class="d-flex justify-content-between align-items-center">
+                                  <small class="text-muted"><i class="fas fa-calendar me-1"></i>2023</small>
+                                  <a href="#" class="btn btn-outline-primary btn-sm">View Details</a>
+                              </div>
+                          </div>
+                      </div>
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                      <div class="project-card">
+                          <div class="project-image">
+                              <i class="fas fa-shopping-bag"></i>
+                              <div class="project-overlay">
+                                  <div class="project-links">
+                                    <a href="#"><img src="img/shh.png" class="me-2" alt="External Link" style="width: 100%; height: auto;"></a>
+                                  </div>
+                              </div>
+                          </div>
+                          <div class="card-body p-4">
+                              <div class="d-flex justify-content-between align-items-start mb-3">
+                                  <h5 class="card-title mb-0">E-Commerce Store</h5>
+                                  <span class="badge bg-success">React</span>
+                              </div>
+                              <p class="card-text text-muted">A modern e-commerce store built with React.js featuring product catalog, shopping cart, user authentication, and payment processing.</p>
+                              <div class="d-flex flex-wrap gap-1 mb-3">
+                                  <span class="badge bg-primary">React.js</span>
+                                  <span class="badge bg-secondary">Tailwind CSS</span>
+                                  <span class="badge bg-info">JavaScript</span>
+                                  <span class="badge bg-warning">E-Commerce</span>
+                              </div>
+                              <div class="d-flex justify-content-between align-items-center">
+                                  <small class="text-muted"><i class="fas fa-calendar me-1"></i>2024</small>
+                                  <a href="#" class="btn btn-outline-primary btn-sm">View Details</a>
+                              </div>
+                          </div>
+                      </div>
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                      <div class="project-card">
+                          <div class="project-image">
+                              <i class="fas fa-blog"></i>
+                              <div class="project-overlay">
+                                  <div class="project-links">
+                                    <a href="#"><img src="img/esss.png" class="me-2" alt="External Link" style="width: 100%; height: auto;"></a>
+                                  </div>
+                              </div>
+                          </div>
+                          <div class="card-body p-4">
+                              <div class="d-flex justify-content-between align-items-start mb-3">
+                                  <h5 class="card-title mb-0">Blog Website</h5>
+                                  <span class="badge bg-info">Content</span>
+                              </div>
+                              <p class="card-text text-muted">A feature-rich blog website with article management, categories, search functionality, comments system, and social sharing.</p>
+                              <div class="d-flex flex-wrap gap-1 mb-3">
+                                  <span class="badge bg-primary">HTML5</span>
+                                  <span class="badge bg-secondary">CSS3</span>
+                                  <span class="badge bg-info">JavaScript</span>
+                                  <span class="badge bg-success">Responsive</span>
+                              </div>
+                              <div class="d-flex justify-content-between align-items-center">
+                                  <small class="text-muted"><i class="fas fa-calendar me-1"></i>2024</small>
+                                  <a href="#" class="btn btn-outline-primary btn-sm">View Details</a>
+                              </div>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section-padding">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="row">
+                <div class="col-lg-4">
+                    <div class="contact-info">
+                        <i class="fas fa-phone contact-icon"></i>
+                        <h5>Phone</h5>
+                        <p>+91 9355289882</p>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="contact-info">
+                        <i class="fas fa-envelope contact-icon"></i>
+                        <h5>Email</h5>
+                        <p>abdulmannann933@gmail.com</p>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="contact-info">
+                        <i class="fas fa-map-marker-alt contact-icon"></i>
+                        <h5>Location</h5>
+                        <p>Available for Remote Work</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-5">
+                <div class="col-lg-8 mx-auto">
+                    <div class="card shadow">
+                        <div class="card-body p-5">
+                            <h4 class="text-center mb-4">Send Me a Message</h4>
+                            <form>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <input type="text" class="form-control" placeholder="Your Name" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <input type="email" class="form-control" placeholder="Your Email" required>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <input type="text" class="form-control" placeholder="Subject" required>
+                                </div>
+                                <div class="mb-3">
+                                    <textarea class="form-control" rows="5" placeholder="Your Message" required></textarea>
+                                </div>
+                                <div class="text-center">
+                                    <button type="submit" class="btn btn-primary-custom btn-custom">
+                                        <i class="fas fa-paper-plane me-2"></i>Send Message
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Abdul Mannan</h5>
+                    <p class="mb-0">Website Designer & Developer</p>
+                </div>
+                <div class="col-md-6">
+                    <div class="social-links">
+                        <a href="#" class="text-white me-3"><i class="fab fa-github fa-lg"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-linkedin fa-lg"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-twitter fa-lg"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-instagram fa-lg"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-3">
+            <p class="mb-0">&copy; 2024 Abdul Mannan. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Smooth Scrolling -->
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar background change on scroll
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.backgroundColor = 'rgba(255, 255, 255, 0.95)';
+                navbar.style.backdropFilter = 'blur(10px)';
+            } else {
+                navbar.style.backgroundColor = 'white';
+                navbar.style.backdropFilter = 'none';
+            }
+        });
+
+        // Active navigation link highlighting
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (window.scrollY >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
